@@ -63,9 +63,10 @@ subprocess = true
 'bookmark_work()' = 'immutable_heads()..(tracked_bookmarks() | @)'
 'recent_trunk()' = 'ancestors(trunk(), 10)'
 'work()' = 'ancestors(immutable_heads().., 2)'
+'bookmark_changes()' = 'trunk()..(bookmarks() | tracked_remote_bookmarks())'
 
 [revsets]
-log = 'present(@) | work() | recent_trunk()'
+log = 'present(@) | work() | recent_trunk() | bookmark_changes()'
 git-sign-on-push = "~signed() & mine()"
 
 [signing]
