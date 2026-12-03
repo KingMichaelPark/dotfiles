@@ -72,7 +72,7 @@ git-sign-on-push = "~signed() & mine()"
 [signing]
 behaviour = "own"
 backend = "ssh"
-key = "~/.ssh/id_ed25519.pub"
+key = "~/.ssh/id_rsa.pub"
 
 [signing.backends]
 "ssh.allowed-signers" = "/home/mike/.ssh/allowed_signers"
