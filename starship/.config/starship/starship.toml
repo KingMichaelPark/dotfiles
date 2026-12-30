@@ -1,0 +1,388 @@
+# Get editor completions based on the config schema
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# Sets user-defined palette
+# Palettes must be defined _after_ this line
+palette = "rose-pine"
+
+
+# Starship modules
+[character]
+# Note the use of Catppuccin color 'peach'
+success_symbol = "[[](green) ❯](rose)"
+error_symbol = "[[](red) ❯](rose)"
+vimcmd_symbol = "[ ❮](iris)" # For use with zsh-vi-mode
+
+[directory]
+truncation_length = 4
+style = "bold iris"
+
+[cmd_duration]
+format = '[$duration]($style) '
+style = 'bold overlay'
+
+[aws]
+symbol = "  "
+
+[bun]
+symbol = " "
+
+[buf]
+symbol = " "
+
+[c]
+symbol = "  "
+
+[cmake]
+symbol = "  "
+
+[conda]
+symbol = " "
+
+[crystal]
+symbol = " "
+
+[dart]
+symbol = " "
+
+[docker_context]
+symbol = "  "
+
+[elixir]
+symbol = " "
+
+[elm]
+symbol = " "
+
+[fennel]
+symbol = " "
+
+[fossil_branch]
+symbol = " "
+
+[golang]
+symbol = " "
+
+[guix_shell]
+symbol = " "
+
+[haskell]
+symbol = " "
+
+[haxe]
+symbol = " "
+
+[hg_branch]
+symbol = " "
+
+[hostname]
+ssh_symbol = " "
+
+[java]
+symbol = " "
+
+[julia]
+symbol = " "
+
+[kotlin]
+symbol = " "
+
+[lua]
+symbol = " "
+
+[memory_usage]
+symbol = "󰍛 "
+
+[meson]
+symbol = "󰔷 "
+
+[nim]
+symbol = "󰆥 "
+
+[nix_shell]
+symbol = " "
+
+[nodejs]
+symbol = " "
+
+[ocaml]
+symbol = " "
+
+[os.symbols]
+Alpaquita = " "
+Alpine = " "
+AlmaLinux = " "
+Amazon = " "
+Android = " "
+Arch = " "
+Artix = " "
+CachyOS = " "
+CentOS = " "
+Debian = " "
+DragonFly = " "
+Emscripten = " "
+EndeavourOS = " "
+Fedora = " "
+FreeBSD = " "
+Garuda = "󰛓 "
+Gentoo = " "
+HardenedBSD = "󰞌 "
+Illumos = "󰈸 "
+Kali = " "
+Linux = " "
+Mabox = " "
+Macos = " "
+Manjaro = " "
+Mariner = " "
+MidnightBSD = " "
+Mint = " "
+NetBSD = " "
+NixOS = " "
+Nobara = " "
+OpenBSD = "󰈺 "
+openSUSE = " "
+OracleLinux = "󰌷 "
+Pop = " "
+Raspbian = " "
+Redhat = " "
+RedHatEnterprise = " "
+RockyLinux = " "
+Redox = "󰀘 "
+Solus = "󰠳 "
+SUSE = " "
+Ubuntu = " "
+Unknown = " "
+Void = " "
+Windows = "󰍲 "
+
+[package]
+symbol = "󰏗 "
+disabled = true
+
+[perl]
+symbol = " "
+
+[php]
+symbol = " "
+
+[pijul_channel]
+symbol = " "
+
+[python]
+symbol = " "
+
+[rlang]
+symbol = "󰟔 "
+
+[ruby]
+symbol = " "
+
+[rust]
+symbol = "󱘗 "
+
+[scala]
+symbol = " "
+
+[swift]
+symbol = " "
+
+[typst]
+symbol = "󰴓 "
+
+[zig]
+symbol = " "
+
+[gradle]
+symbol = " "
+
+[palettes.catppuccin_mocha]
+rosewater = "#f5e0dc"
+flamingo = "#f2cdcd"
+pink = "#f5c2e7"
+mauve = "#cba6f7"
+red = "#f38ba8"
+maroon = "#eba0ac"
+peach = "#fab387"
+yellow = "#f9e2af"
+green = "#a6e3a1"
+teal = "#94e2d5"
+sky = "#89dceb"
+sapphire = "#74c7ec"
+blue = "#89b4fa"
+lavender = "#b4befe"
+text = "#cdd6f4"
+subtext1 = "#bac2de"
+subtext0 = "#a6adc8"
+overlay2 = "#9399b2"
+overlay1 = "#7f849c"
+overlay0 = "#6c7086"
+surface2 = "#585b70"
+surface1 = "#45475a"
+surface0 = "#313244"
+base = "#1e1e2e"
+mantle = "#181825"
+crust = "#11111b"
+
+[palettes.rose-pine]
+overlay = '#26233a'
+love = '#eb6f92'
+red = '#eb6f92'
+gold = '#f6c177'
+rose = '#ebbcba'
+pine = '#31748f'
+green = '#31748f'
+foam = '#9ccfd8'
+iris = '#c4a7e7'
+lavender = '#c4a7e7'
+
+[custom.jj_bookmark]
+disabled = false
+detect_folders = [".jj"]
+when = 'd=$PWD; while [ "$d" != "/" ]; do [ -d "$d/.jj" ] && exit 0; d=${d%/*}; [ -z "$d" ] && d=/; done; exit 1'
+command = '''
+set -f
+set -- $(jj --no-pager log --ignore-working-copy --no-graph --quiet --reversed \
+    -r 'closest_bookmark(@) | @' \
+    -T 'separate(" ",
+        if(self.contained_in("closest_bookmark(@)"), bookmarks),
+        if(current_working_copy && !empty,
+            separate(" ",
+                raw_escape_sequence("\x1b[36m") ++ "~" ++ self.diff().files().len() ++ raw_escape_sequence("\x1b[0m"),
+                raw_escape_sequence("\x1b[32m") ++ "+" ++ self.diff().stat().total_added() ++ raw_escape_sequence("\x1b[0m"),
+                raw_escape_sequence("\x1b[31m") ++ "-" ++ self.diff().stat().total_removed() ++ raw_escape_sequence("\x1b[0m"),
+            )
+        )
+    ) ++ "\n"' 2>/dev/null)
+[ $# -gt 0 ] && { IFS=' '; printf '%s\n' "$*"; }
+'''
+format = "([  $output]($style)) "
+style = "pine"
+
+[git_branch]
+disabled = true
+style='pine'
+
+[git_status]
+disabled = true
+format = '([$all_status$ahead_behind]($style) )'
+conflicted='⟺ '
+ahead='󱦲 '
+behind='󱦳 '
+diverged='󰃻 '
+up_to_date=''
+untracked='? '
+stashed='󰼽 '
+modified='[!$count ](yellow)'
+staged='[+$count ](green)'
+deleted='[-$count ](red)'
+renamed='» '
+typechanged=""
+style='sapphire'
+
+[git_state]
+disabled = true
+
+[git_commit]
+disabled = true
+
+format = """
+$env_var\
+$username\
+$hostname\
+$localip\
+$shlvl\
+$singularity\
+$kubernetes\
+$nats\
+$vcsh\
+$fossil_branch\
+$fossil_metrics\
+$git_branch\
+$git_commit\
+$git_state\
+$git_metrics\
+$git_status\
+$hg_branch\
+$hg_state\
+$pijul_channel\
+$docker_context\
+$package\
+$bun\
+$c\
+$cmake\
+$cobol\
+$cpp\
+$daml\
+$dart\
+$deno\
+$dotnet\
+$elixir\
+$elm\
+$erlang\
+$fennel\
+$fortran\
+$gleam\
+$golang\
+$gradle\
+$haskell\
+$haxe\
+$helm\
+$java\
+$julia\
+$kotlin\
+$lua\
+$maven\
+$mojo\
+$nim\
+$nodejs\
+$ocaml\
+$odin\
+$opa\
+$perl\
+$php\
+$pulumi\
+$purescript\
+$python\
+$quarto\
+$raku\
+$rlang\
+$red\
+$ruby\
+$rust\
+$scala\
+$solidity\
+$swift\
+$terraform\
+$typst\
+$vlang\
+$vagrant\
+$xmake\
+$zig\
+$buf\
+$guix_shell\
+$nix_shell\
+$conda\
+$pixi\
+$meson\
+$spack\
+$memory_usage\
+$aws\
+$gcloud\
+$openstack\
+$azure\
+$direnv\
+$mise\
+$crystal\
+$custom\
+$sudo\
+$cmd_duration\
+$line_break\
+$jobs\
+$battery\
+$time\
+$status\
+$container\
+$netns\
+$os\
+$shell\
+$character"""
